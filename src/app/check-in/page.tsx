@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, Suspense } from 'react'
 import { useSearchParams } from 'next/navigation'
 import Link from 'next/link'
 
@@ -19,7 +19,7 @@ const eveningPrompts = [
   { id: 'gratitude', question: "What am I grateful for today?", placeholder: "I'm grateful for..." },
 ]
 
-export default function CheckInPage() {
+function CheckInContent() {
   const searchParams = useSearchParams()
   const [type, setType] = useState<'morning' | 'evening'>('morning')
   const [answers, setAnswers] = useState<Record<string, string>>({})
@@ -114,5 +114,13 @@ export default function CheckInPage() {
         Cancel
       </Link>
     </div>
+  )
+}
+
+export default function CheckInPage() {
+  return (
+    <Suspense fallback={<div className="text-gray-500 text-center py-12">Loading...</div>}>
+      <CheckInContent />
+    </Suspense>
   )
 }
