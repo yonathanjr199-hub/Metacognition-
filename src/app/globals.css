@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #6366f1;
+  --color-primary-hover: #4f46e5;
+}
+
+@layer components {
+  .prompt-card {
+    @apply bg-white rounded-xl p-4 mb-3 border border-gray-100 shadow-sm;
+  }
+
+  .btn-primary {
+    @apply bg-indigo-500 text-white px-4 py-2 rounded-lg font-medium w-full mt-4 hover:bg-indigo-600 transition-colors;
+  }
+
+  .btn-secondary {
+    @apply bg-gray-100 text-gray-700 px-4 py-2 rounded-lg font-medium w-full mt-3 hover:bg-gray-200 transition-colors;
+  }
+
+  .nav-link {
+    @apply flex flex-col items-center gap-1 text-xs font-medium;
+  }
+
+  .nav-link.active {
+    @apply text-indigo-600;
+  }
+}

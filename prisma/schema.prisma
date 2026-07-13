@@ -1,0 +1,42 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model CheckIn {
+  id          String   @id @default(cuid())
+  type        String   // "morning" | "evening"
+  content     String   // JSON string of responses
+  date        DateTime @default(now())
+  createdAt   DateTime @default(now())
+}
+
+model Decision {
+  id          String   @id @default(cuid())
+  context     String
+  reasoning   String
+  outcome     String?
+  reflection  String?  // "what I'd do differently"
+  date        DateTime @default(now())
+  createdAt   DateTime @default(now())
+}
+
+model Learning {
+  id          String   @id @default(cuid())
+  title       String
+  description String
+  source      String?  // "sales call", "book", "conversation", etc.
+  tags        String[] // e.g. ["sales", "communication", "mistake"]
+  createdAt   DateTime @default(now())
+}
+
+model Reflection {
+  id          String   @id @default(cuid())
+  content     String   // JSON string of responses
+  weekOf      DateTime
+  createdAt   DateTime @default(now())
+}
