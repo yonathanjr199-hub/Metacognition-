@@ -3,6 +3,7 @@
 import { useState, useEffect, Suspense } from 'react'
 import { useSearchParams } from 'next/navigation'
 import Link from 'next/link'
+import { saveCheckIn } from '@/app/actions/check-in'
 
 const morningPrompts = [
   { id: 'thinking', question: "What am I thinking about right now?", placeholder: "What's on your mind..." },
@@ -37,8 +38,8 @@ function CheckInContent() {
   }
 
   const handleSubmit = async () => {
-    // TODO: Save to Prisma
-    console.log('Submitting:', { type, answers })
+    // Save to Prisma via server action
+    await saveCheckIn({ type, content: answers })
     setSubmitted(true)
   }
 

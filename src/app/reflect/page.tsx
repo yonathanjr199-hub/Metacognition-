@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { saveReflection } from '@/app/actions/reflect'
 
 const weekStart = () => {
   const now = new Date()
@@ -51,9 +52,9 @@ export default function ReflectPage() {
     setAnswers((prev) => ({ ...prev, [id]: value }))
   }
 
-  const handleSubmit = () => {
-    // TODO: Save to Prisma
-    console.log('Submitting reflection:', { weekOf: weekStart(), answers })
+  const handleSubmit = async () => {
+    // Save to Prisma via server action
+    await saveReflection({ weekOf: weekStart(), content: answers })
     setSubmitted(true)
   }
 

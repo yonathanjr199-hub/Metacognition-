@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import { saveDecision } from '@/app/actions/decisions'
 
 const mockDecisions = [
   {
@@ -42,9 +43,9 @@ export default function DecisionsPage() {
     setForm((prev) => ({ ...prev, [field]: value }))
   }
 
-  const handleSubmit = () => {
-    // TODO: Save to Prisma
-    console.log('Saving decision:', form)
+  const handleSubmit = async () => {
+    // Save to Prisma via server action
+    await saveDecision(form)
     setShowForm(false)
     setForm(emptyForm)
   }

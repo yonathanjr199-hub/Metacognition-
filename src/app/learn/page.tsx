@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import { saveLearning } from '@/app/actions/learn'
 
 const mockLearnings = [
   {
@@ -47,9 +48,10 @@ export default function LearnPage() {
     setForm((prev) => ({ ...prev, [field]: value }))
   }
 
-  const handleSubmit = () => {
-    // TODO: Save to Prisma
-    console.log('Saving learning:', form)
+  const handleSubmit = async () => {
+    // Save to Prisma via server action
+    const tagsArray = form.tags ? form.tags.split(',').map(t => t.trim()).filter(Boolean) : []
+    await saveLearning({ title: form.title, description: form.description, source: form.source, tags: tagsArray })
     setShowForm(false)
     setForm(emptyForm)
   }
