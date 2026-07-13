@@ -1,7 +1,9 @@
 import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
-  output: 'standalone',
+  experimental: {
+    // Prisma client works better without standalone on Vercel
+  },
 }
 
 export default nextConfig
