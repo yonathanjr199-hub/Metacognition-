@@ -1,9 +1,10 @@
 import type { NextConfig } from 'next'
 
+const isAndroid = process.env.BUILD_TARGET === 'android'
+
 const nextConfig: NextConfig = {
-  experimental: {
-    // Prisma client works better without standalone on Vercel
-  },
+  output: isAndroid ? 'export' : undefined,
+  images: { unoptimized: isAndroid },
 }
 
 export default nextConfig

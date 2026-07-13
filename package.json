@@ -4,13 +4,24 @@
   "scripts": {
     "dev": "next dev",
     "build": "prisma generate && next build",
+    "build:android": "prisma generate && BUILD_TARGET=android next build",
     "start": "next start",
     "lint": "next lint",
     "db:push": "prisma db push",
     "db:studio": "prisma studio",
-    "postinstall": "prisma generate"
+    "postinstall": "prisma generate",
+    "android:init": "cap add android",
+    "android:sync": "cap sync android",
+    "android:build": "npm run build:android && cap sync android && cd android && ./gradlew assembleDebug"
   },
   "dependencies": {
+    "@capacitor/android": "^8.4.1",
+    "@capacitor/cli": "^8.4.1",
+    "@capacitor/core": "^8.4.1",
+    "@capacitor/haptics": "^8.0.2",
+    "@capacitor/local-notifications": "^8.2.0",
+    "@capacitor/preferences": "^8.0.1",
+    "@capacitor/push-notifications": "^8.1.1",
     "@prisma/client": "^5.22.0",
     "next": "^15.0.0",
     "react": "^18.3.0",
